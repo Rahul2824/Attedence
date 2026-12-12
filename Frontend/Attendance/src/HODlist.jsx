@@ -51,15 +51,6 @@ function HODlist() {
                             <td>Teacher@123</td>
                         </tr>
                       
-                      
-                   
-                                
-                     
-                
-                   
-                   
-                       
-                
                    
                   </tbody>
                 </table>

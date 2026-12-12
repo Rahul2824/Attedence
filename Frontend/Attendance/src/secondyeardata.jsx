@@ -28,7 +28,7 @@ function Secondyeardata() {
   const markAttendance = async (id, lecture, status) => {
     try {
       await axios.patch(
-        `http://localhost:5000/Attendance/Collage-Data/Second-year-Data/${id}/${encodeURIComponent(lecture)}/status`,
+        `http://localhost:5000/Attendance/Collage-Data/Second-year-Data/${id}/${lecture}/status`,
         { status }
       );
 
@@ -39,6 +39,7 @@ function Secondyeardata() {
             : student
         )
       );
+
     } catch (error) {
       console.error(
         "Attendance update failed:",
@@ -83,7 +84,7 @@ function Secondyeardata() {
                     <button
                       type="button"
                       className={
-                          student[lecture] === "Present"
+                        student[lecture] === "Present"
                           ? "present-btn"
                           : "absent-btn"
                       }
@@ -104,7 +105,7 @@ function Secondyeardata() {
               </tr>
             ))
           )}
-        </tbody>                    
+        </tbody>
       </table>
     </div>
   );

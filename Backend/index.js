@@ -67,6 +67,55 @@ app.patch(
   }
 );
 
+app.patch(
+  "/Attendance/Collage-Data/Second-year-Data/:id/:lecture/status",
+  async (req, res) => {
+    try {
+      const db = await Connection();
+      const { id, lecture } = req.params;
+      const { status } = req.body;
+
+      const allowedLectures = [
+        "lecture-1",
+        "lecture-2",
+        "lecture-3",
+        "lecture-4",
+        "lecture-5",
+        "lecture-6",
+      ];
+
+      if (!allowedLectures.includes(lecture)) {
+        return res.status(400).json({ message: "Invalid lecture" });
+      }
+
+      if (!["Present", "Absent"].includes(status)) {
+        return res.status(400).json({ message: "Invalid status" });
+      }
+
+      const result = await db
+        .collection("Second-year-Data")
+        .updateOne(
+          { _id: new ObjectId(id) },
+          { $set: { [lecture]: status } }
+        );
+
+      if (result.matchedCount === 0) {
+        return res.status(404).json({ message: "Student not found" });
+      }
+
+      res.status(200).json({
+        message: "Attendance updated successfully",
+        status,
+      });
+
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ message: "Failed to update attendance" });
+    }
+  }
+);
+
+
 app.get(
   "/Attendance/Collage-Data/First-year-Data/:division",
   async (req, res) => {

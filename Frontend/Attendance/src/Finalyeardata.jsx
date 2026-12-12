@@ -10,6 +10,7 @@ function Finalyeardata() {
     "lecture-5",
     "lecture-6",
   ];
+  
   const [data, setdata] = useState([]);
   useEffect(() => {
     axios
@@ -43,9 +44,9 @@ function Finalyeardata() {
         <table>
           <thead>
             <tr>
-              <td>Roll number</td>
-              <td>Name of the student</td>
-              <td>Year</td>
+              <th>Roll number</th>
+              <th>year</th>
+              <th>Name of the student</th>
               {lectures.map((lectures) => (
                 <th key={lectures}>{lectures}</th>
               ))}
