@@ -70,6 +70,13 @@ function Teacherlist() {
                             <td>24067621242043</td>
                             <td>Teacher@123</td>
                         </tr>
+                       <tr>
+                            <td>01</td>
+                            <td> patil sar</td>
+                            <td>2022</td>
+                            <td>24067621242043</td>
+                            <td>Teacher@123</td>
+                        </tr>
                        
                       
                       <tr>
